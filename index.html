@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title>Convertidor XML a JSON Online | Gratis, Rápido y 100% Privado</title>
+    <meta name="title" content="Convertidor XML a JSON Online | Gratis, Rápido y 100% Privado" />
+    <meta name="description" content="Convierte y edita archivos XML y JSON en tiempo real directamente en tu navegador. Sin registro, rápido, seguro y 100% privado: tus datos nunca salen de tu equipo." />
+    <meta name="keywords" content="convertir xml a json, convertidor json a xml, parser xml json, xml to json online, formato xml, editar json online, conversor de archivos local" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Alesis" />
+    <link rel="canonical" href="http://aleixs-trejo.github.io/parse-xml-json" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="http://aleixs-trejo.github.io/parse-xml-json" />
+    <meta property="og:title" content="Convertidor y Parser XML ⇄ JSON Online (100% Privado)" />
+    <meta property="og:description" content="Herramienta gratuita para transformar y editar XML y JSON al instante. Procesamiento 100% local en tu navegador sin subir datos a ningún servidor." />
+    <meta property="og:locale" content="es_ES" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="http://aleixs-trejo.github.io/parse-xml-json" />
+    <meta name="twitter:title" content="Convertidor XML ⇄ JSON | 100% Local y Seguro" />
+    <meta name="twitter:description" content="Convierte y edita datos XML y JSON en tiempo real sin enviar nada a servidores externos." />
+
+    <meta name="theme-color" content="#0f172a" />
+
+    <link rel="stylesheet" href="css/style.min.css" />
+    <script src="js/main.min.js" defer async></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>XML ⇄ JSON</h1>
+        <p>
+          Edita cualquiera de los dos lados. Nada se convierte solo — usa los
+          botones "Convertir..." de cada ventana, o activa el auto-convertir de
+          esa ventana. Todo ocurre en tu navegador, nada se sube a un servidor.
+        </p>
+      </header>
+      <section id="dropzone" class="dropzone">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+          <path d="M0 0h24v24H0z" fill="none" />
+          <path fill="currentColor" d="M6.616 19q-.691 0-1.153-.462T5 17.384v-1.923q0-.213.143-.356t.357-.144t.357.144t.143.356v1.923q0 .231.192.424t.423.192h10.77q.23 0 .423-.192t.192-.424v-1.923q0-.213.143-.356t.357-.144t.357.144t.143.356v1.923q0 .691-.462 1.153T17.384 19zM11.5 6.927L9.529 8.898q-.146.146-.347.153t-.366-.159q-.16-.165-.163-.353q-.003-.189.163-.354l2.618-2.62q.132-.13.268-.183q.137-.053.298-.053t.298.053t.268.184l2.618 2.619q.147.146.154.344q.006.198-.153.363q-.166.166-.357.169t-.357-.163L12.5 6.927v8.15q0 .214-.143.357t-.357.143t-.357-.143t-.143-.357z" />
+        </svg>
+        <div class="dropzone-texts">
+          <span class="dropzone-text">
+            Arrastra archivo(s) .xml o .json aquí
+          </span>
+          <span>o <span class="dropzone-label"> haz clic para subir</span></span>
+        </div>
+        <input
+          type="file"
+          id="fileInput"
+          accept=".xml,.json,text/xml,application/xml,application/json"
+          multiple
+        />
+      </section>
+      <section class="filters">
+        <div class="filters-title">Filtros de JSON</div>
+        <div class="filters-sub">
+          Se aplican la próxima vez que uses un botón "Convertir..." — no
+          convierten nada por sí solos.
+        </div>
+        <div class="filters-row">
+          <label
+            ><input type="checkbox" id="optIndentTab" checked /> TAB
+            (Indentación)</label
+          >
+          <label
+            >x<input
+              type="number"
+              id="optIndentLevel"
+              value="1"
+              min="1"
+              max="8"
+              title="Cuántos TAB por nivel de anidación"
+          /></label>
+          <label
+            ><input type="checkbox" id="optAttrs" checked /> Incluir
+            atributos</label
+          >
+          <label
+            >Prefijo
+            <input
+              type="text"
+              id="optAttrPrefix"
+              value="@_"
+              maxlength="12"
+              title="Prefijo para atributos. Déjalo vacío para no usar prefijo."
+          /></label>
+          <label
+            ><input type="checkbox" id="optTrim" checked /> Recortar espacios en
+            texto</label
+          >
+          <label
+            ><input type="checkbox" id="optStretch" /> Estirar página (sin
+            scroll interno)</label
+          >
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <button id="btnUndo" title="Ctrl+Z" class="btn-action" title="Deshacer" aria-label="Deshacer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <path fill="currentColor" d="M7.904 18q-.214 0-.357-.143t-.143-.357t.143-.357t.357-.143h6.754q1.556 0 2.65-1.067q1.096-1.067 1.096-2.606t-1.095-2.596q-1.096-1.058-2.651-1.058H6.916l2.611 2.611q.16.16.16.354t-.16.354t-.363.15q-.204-.01-.345-.15L5.565 9.74q-.13-.131-.183-.268q-.053-.136-.053-.298t.053-.298t.184-.267l3.253-3.254q.16-.16.354-.16t.354.16t.15.363t-.15.345l-2.611 2.61h7.742q1.963 0 3.355 1.354q1.39 1.354 1.39 3.3t-1.39 3.31T14.657 18z" />
+          </svg>
+          Deshacer
+        </button>
+        <button id="btnRedo" title="Ctrl+Y / Ctrl+Shift+Z" class="btn-action" title="Rehacer" aria-label="Rehacer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <path fill="currentColor" d="M17.085 9.673H9.342q-1.556 0-2.65 1.058q-1.096 1.058-1.096 2.596t1.095 2.606Q7.787 17 9.342 17h6.754q.214 0 .357.143t.143.357t-.143.357t-.357.143H9.342q-1.963 0-3.355-1.364t-1.39-3.309t1.39-3.3Q7.38 8.673 9.343 8.673h7.743l-2.612-2.611q-.14-.14-.15-.345q-.01-.203.15-.363t.354-.16t.354.16l3.253 3.254q.131.13.184.267t.053.298t-.053.298q-.052.137-.183.268l-3.254 3.253q-.14.14-.344.15t-.364-.15t-.16-.353t.16-.354z" />
+          </svg>
+          Rehacer
+        </button>
+        <button id="btnDownloadXml" class="btn-action" title="Descargar .xml actual" aria-label="Descargar .xml actual">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <path fill="currentColor" d="m12 15.577l-3.539-3.538l.708-.72L11.5 13.65V5h1v8.65l2.33-2.33l.709.719zM6.616 19q-.691 0-1.153-.462T5 17.384v-2.423h1v2.423q0 .231.192.424t.423.192h10.77q.23 0 .423-.192t.192-.424v-2.423h1v2.423q0 .691-.462 1.153T17.384 19z" />
+          </svg>
+          Descargar .xml actual
+        </button>
+        <button id="btnDownloadJson" class="btn-action" title="Descargar .json actual" aria-label="Descargar .json actual">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <path fill="currentColor" d="m12 15.577l-3.539-3.538l.708-.72L11.5 13.65V5h1v8.65l2.33-2.33l.709.719zM6.616 19q-.691 0-1.153-.462T5 17.384v-2.423h1v2.423q0 .231.192.424t.423.192h10.77q.23 0 .423-.192t.192-.424v-2.423h1v2.423q0 .691-.462 1.153T17.384 19z" />
+          </svg>
+          Descargar .json actual
+        </button>
+        <button id="btnDownloadAllJson" class="btn-action" title="Descargar todo (JSON .zip)" aria-label="Descargar todo (JSON .zip)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <path fill="currentColor" d="m12 15.577l-3.539-3.538l.708-.72L11.5 13.65V5h1v8.65l2.33-2.33l.709.719zM6.616 19q-.691 0-1.153-.462T5 17.384v-2.423h1v2.423q0 .231.192.424t.423.192h10.77q.23 0 .423-.192t.192-.424v-2.423h1v2.423q0 .691-.462 1.153T17.384 19z" />
+          </svg>
+          Descargar todo (JSON .zip)
+        </button>
+        <button id="btnDownloadAllXml" class="btn-action" title="Descargar todo (XML .zip)" aria-label="Descargar todo (XML .zip)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <path fill="currentColor" d="m12 15.577l-3.539-3.538l.708-.72L11.5 13.65V5h1v8.65l2.33-2.33l.709.719zM6.616 19q-.691 0-1.153-.462T5 17.384v-2.423h1v2.423q0 .231.192.424t.423.192h10.77q.23 0 .423-.192t.192-.424v-2.423h1v2.423q0 .691-.462 1.153T17.384 19z" />
+          </svg>
+          Descargar todo (XML .zip)
+        </button>
+        <button class="danger" id="btnClear" class="btn-action" title="Limpiar" aria-label="Limpiar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM8 9h8v10H8zm7.5-5l-1-1h-5l-1 1H5v2h14V4z" />
+          </svg>
+          Limpiar
+        </button>
+      </div>
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <span>Entrada / Salida XML</span>
+            <div class="actions">
+              <button id="btnToggleOptsXml" title="Mostrar/ocultar opciones" aria-label="Mostrar/ocultar opciones">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="currentColor" d="m10.135 21l-.362-2.892q-.479-.145-1.035-.454q-.557-.31-.947-.664l-2.668 1.135l-1.865-3.25l2.306-1.739q-.045-.27-.073-.558q-.03-.288-.03-.559q0-.252.03-.53q.028-.278.073-.626L3.258 9.126l1.865-3.212L7.771 7.03q.448-.373.97-.673q.52-.3 1.013-.464L10.134 3h3.732l.361 2.912q.575.202 1.016.463t.909.654l2.725-1.115l1.865 3.211l-2.382 1.796q.082.31.092.569t.01.51q0 .233-.02.491q-.019.259-.088.626l2.344 1.758l-1.865 3.25l-2.681-1.154q-.467.393-.94.673t-.985.445L13.866 21zm1.838-6.5q1.046 0 1.773-.727T14.473 12t-.727-1.773t-1.773-.727q-1.052 0-1.776.727T9.473 12t.724 1.773t1.776.727" />
+                </svg>
+              </button>
+              <button id="btnCopyXml" title="Copiar" aria-label="Copiar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="currentColor" fill-rule="evenodd" d="M7.25 18h12.5c.69 0 1.25-.56 1.25-1.25V4.25C21 3.56 20.44 3 19.75 3H7.25C6.56 3 6 3.56 6 4.25v12.5c0 .69.56 1.25 1.25 1.25m12.25-1.5h-12v-12h12zM5.75 21H18v-1.5H5.75c-.69 0-1.25-.56-1.25-1.25V6H3v12.25A2.755 2.755 0 0 0 5.75 21" clip-rule="evenodd" />
+                </svg>
+                Copiar
+              </button>
+              <button id="btnOpenXml" title="Abrir en ventana" aria-label="Abrir en ventana">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="currentColor" d="M10 5a1 1 0 1 0 1 1a1 1 0 0 0-1-1M6 5a1 1 0 1 0 1 1a1 1 0 0 0-1-1m8 0a1 1 0 1 0 1 1a1 1 0 0 0-1-1m6-4H4a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3m1 19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9h18Zm0-11H3V4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1Z" />
+                </svg>
+                Abrir en ventana
+              </button>
+              <button id="btnFullscreenXml" title="Pantalla completa" aria-label="Pantalla completa">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="currentColor" d="M4 4V3H3v1zm7.293 8.707a1 1 0 0 0 1.414-1.414zM5 10V4H3v6zM4 5h6V3H4zm-.707-.293l8 8l1.414-1.414l-8-8z" />
+                  <path fill="currentColor" d="M4 20v1H3v-1zm7.293-8.707a1 1 0 0 1 1.414 1.414zM5 14v6H3v-6zm-1 5h6v2H4zm-.707.293l8-8l1.414 1.414l-8 8z" />
+                  <path fill="currentColor" d="M20 4V3h1v1zm-7.293 8.707a1 1 0 0 1-1.414-1.414zM19 10V4h2v6zm1-5h-6V3h6zm.707-.293l-8 8l-1.414-1.414l8-8z" />
+                  <path fill="currentColor" d="M20 20v1h1v-1zm-7.293-8.707a1 1 0 0 0-1.414 1.414zM19 14v6h2v-6zm1 5h-6v2h6zm.707.293l-8-8l-1.414 1.414l8 8z" />
+                </svg>
+              </button>
+              <button class="primary" id="btnConvertXmlToJson" title="Convertir XML a JSON" aria-label="Convertir XML a JSON">
+                Convertir XML a JSON
+              </button>
+            </div>
+          </div>
+          <div class="panel-opts" id="panelOptsXml">
+            <label
+              ><input type="checkbox" id="optCompactXml" /> Vista
+              compacta</label
+            >
+            <label
+              ><input type="checkbox" id="optWrapXml" /> Ajuste automático de
+              línea</label
+            >
+            <label
+              ><input type="checkbox" id="optAutoConvertXml" /> Auto-convertir a
+              JSON</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                id="optFormatXml"
+                title="Si está activo, al convertir también se reformatea esta ventana"
+              />
+              Formatear al convertir</label
+            >
+          </div>
+          <div class="filebar">
+            <button class="tab-add" id="btnNewDocXml" title="Nuevo archivo" aria-label="Nuevo archivo">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path fill="currentColor" d="M18 12.998h-5v5a1 1 0 0 1-2 0v-5H6a1 1 0 0 1 0-2h5v-5a1 1 0 0 1 2 0v5h5a1 1 0 0 1 0 2" />
+              </svg>
+            </button>
+            <div class="tabs-list" id="fileTabsXml"></div>
+          </div>
+          <div class="editor-row">
+            <div class="gutter" id="xmlGutter"></div>
+            <textarea
+              id="xmlInput"
+              class="box"
+              spellcheck="false"
+              placeholder='&lt;root&gt;&#10;  &lt;item id="1"&gt;Hola&lt;/item&gt;&#10;&lt;/root&gt;'
+            ></textarea>
+          </div>
+          <div class="status" id="xmlStatus"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <span>Entrada / Salida JSON</span>
+            <div class="actions">
+              <button id="btnToggleOptsJson" title="Mostrar/ocultar opciones" aria-label="Mostrar/ocultar opciones">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="currentColor" d="m10.135 21l-.362-2.892q-.479-.145-1.035-.454q-.557-.31-.947-.664l-2.668 1.135l-1.865-3.25l2.306-1.739q-.045-.27-.073-.558q-.03-.288-.03-.559q0-.252.03-.53q.028-.278.073-.626L3.258 9.126l1.865-3.212L7.771 7.03q.448-.373.97-.673q.52-.3 1.013-.464L10.134 3h3.732l.361 2.912q.575.202 1.016.463t.909.654l2.725-1.115l1.865 3.211l-2.382 1.796q.082.31.092.569t.01.51q0 .233-.02.491q-.019.259-.088.626l2.344 1.758l-1.865 3.25l-2.681-1.154q-.467.393-.94.673t-.985.445L13.866 21zm1.838-6.5q1.046 0 1.773-.727T14.473 12t-.727-1.773t-1.773-.727q-1.052 0-1.776.727T9.473 12t.724 1.773t1.776.727" />
+                </svg>
+              </button>
+              <button id="btnCopyJson" title="Copiar" aria-label="Copiar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="currentColor" fill-rule="evenodd" d="M7.25 18h12.5c.69 0 1.25-.56 1.25-1.25V4.25C21 3.56 20.44 3 19.75 3H7.25C6.56 3 6 3.56 6 4.25v12.5c0 .69.56 1.25 1.25 1.25m12.25-1.5h-12v-12h12zM5.75 21H18v-1.5H5.75c-.69 0-1.25-.56-1.25-1.25V6H3v12.25A2.755 2.755 0 0 0 5.75 21" clip-rule="evenodd" />
+                </svg>
+                Copiar
+              </button>
+              <button id="btnOpenJson" title="Abrir en ventana" aria-label="Abrir en ventana">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="currentColor" d="M10 5a1 1 0 1 0 1 1a1 1 0 0 0-1-1M6 5a1 1 0 1 0 1 1a1 1 0 0 0-1-1m8 0a1 1 0 1 0 1 1a1 1 0 0 0-1-1m6-4H4a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3m1 19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9h18Zm0-11H3V4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1Z" />
+                </svg>
+                Abrir en ventana
+              </button>
+              <button id="btnFullscreenJson" title="Pantalla completa" aria-label="Pantalla completa">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="currentColor" d="M4 4V3H3v1zm7.293 8.707a1 1 0 0 0 1.414-1.414zM5 10V4H3v6zM4 5h6V3H4zm-.707-.293l8 8l1.414-1.414l-8-8z" />
+                  <path fill="currentColor" d="M4 20v1H3v-1zm7.293-8.707a1 1 0 0 1 1.414 1.414zM5 14v6H3v-6zm-1 5h6v2H4zm-.707.293l8-8l1.414 1.414l-8 8z" />
+                  <path fill="currentColor" d="M20 4V3h1v1zm-7.293 8.707a1 1 0 0 1-1.414-1.414zM19 10V4h2v6zm1-5h-6V3h6zm.707-.293l-8 8l-1.414-1.414l8-8z" />
+                  <path fill="currentColor" d="M20 20v1h1v-1zm-7.293-8.707a1 1 0 0 0-1.414 1.414zM19 14v6h2v-6zm1 5h-6v2h6zm.707.293l-8-8l-1.414 1.414l8 8z" />
+                </svg>
+              </button>
+              <button class="primary" id="btnConvertJsonToXml" title="Convertir JSON a XML" aria-label="Convertir JSON a XML">
+                Convertir JSON a XML
+              </button>
+            </div>
+          </div>
+          <div class="panel-opts" id="panelOptsJson">
+            <label
+              ><input type="checkbox" id="optCompactJson" /> Vista
+              compacta</label
+            >
+            <label
+              ><input type="checkbox" id="optWrapJson" /> Ajuste automático de
+              línea</label
+            >
+            <label
+              ><input type="checkbox" id="optAutoConvertJson" /> Auto-convertir
+              a XML</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                id="optFormatJson"
+                title="Si está activo, al convertir también se reformatea esta ventana"
+              />
+              Formatear al convertir</label
+            >
+          </div>
+          <div class="filebar">
+            <button class="tab-add" id="btnNewDocJson" title="Nuevo archivo" aria-label="Nuevo archivo">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path fill="currentColor" d="M18 12.998h-5v5a1 1 0 0 1-2 0v-5H6a1 1 0 0 1 0-2h5v-5a1 1 0 0 1 2 0v5h5a1 1 0 0 1 0 2" />
+              </svg>
+            </button>
+            <div class="tabs-list" id="fileTabsJson"></div>
+          </div>
+          <div class="editor-row">
+            <div class="gutter" id="jsonGutter"></div>
+            <textarea
+              id="jsonInput"
+              class="box"
+              spellcheck="false"
+              placeholder="// Pega o edita JSON aquí"
+            ></textarea>
+          </div>
+        </section>
+      </div>
+      <footer>
+        Conversión 100% local en el navegador · no se sube ningún dato a
+        servidores
+      </footer>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div id="dropOverlay">
+      <div class="msg">Suelta tus archivos .xml o .json aquí</div>
+    </div>
+    <div id="fullscreenOverlay" class="fullscreen-overlay">
+      <div class="fullscreen-bar">
+        <span class="title" id="fullscreenTitle">XML</span>
+        <div class="actions">
+          <div class="fs-fontsize">
+            <button id="btnFontDown" title="Reducir letra" aria-label="Reducir letra">A−</button>
+            <input
+              type="number"
+              id="fontSizeInput"
+              value="14"
+              min="6"
+              max="300"
+              step="1"
+              title="Tamaño de letra en px — escribe el valor que quieras"
+            />
+            <span>px</span>
+            <button id="btnFontUp" title="Agrandar letra" aria-label="Agrandar letra">A+</button>
+          </div>
+          <button id="btnFullscreenSplit" title="Vista dividida" aria-label="Vista dividida">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+              <path d="M0 0h24v24H0z" fill="none" />
+              <path fill="currentColor" fill-rule="evenodd" d="M2.75 4.75a.5.5 0 0 1 .5.5c0 .524-.017 1.05.026 1.573c.024.302.07.476.137.608a1.5 1.5 0 0 0 .656.656c.132.067.306.113.608.137c.309.026.705.026 1.273.026h11.6c.568 0 .965 0 1.273-.026c.302-.024.476-.07.608-.137a1.5 1.5 0 0 0 .656-.656c.067-.132.113-.306.137-.608c.043-.522.026-1.05.026-1.573a.5.5 0 0 1 1 0c0 .55.016 1.105-.029 1.654c-.03.365-.093.685-.244.981a2.5 2.5 0 0 1-1.092 1.093c-.691.352-1.564.272-2.314.272H5.93c-.542 0-.98 0-1.333-.029c-.365-.03-.685-.093-.981-.243a2.5 2.5 0 0 1-1.093-1.093c-.15-.296-.213-.616-.243-.98c-.045-.55-.029-1.104-.029-1.655a.5.5 0 0 1 .5-.5M2 12a.5.5 0 0 1 .5-.5h19a.5.5 0 0 1 0 1h-19A.5.5 0 0 1 2 12m3.929 2.75H17.57c.542 0 .98 0 1.333.029c.888.072 1.66.523 2.073 1.336c.151.296.214.616.244.98c.045.55.029 1.104.029 1.655a.5.5 0 0 1-1 0c0-.524.017-1.05-.026-1.573c-.064-.783-.59-1.335-1.401-1.401c-.308-.026-.705-.026-1.273-.026H5.95c-.568 0-.964 0-1.273.026c-.811.066-1.337.618-1.401 1.401c-.043.522-.026 1.05-.026 1.573a.5.5 0 0 1-1 0c0-.55-.016-1.105.029-1.654c.03-.365.093-.685.243-.981c.415-.813 1.186-1.264 2.074-1.336c.354-.029.79-.029 1.333-.029" clip-rule="evenodd" />
+            </svg>
+            Vista dividida
+          </button>
+          <button id="btnExitFullscreen" title="Salir de pantalla completa" aria-label="Salir de pantalla completa">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+              <path d="M0 0h24v24H0z" fill="none" />
+              <path fill="currentColor" d="m12 13.4l-4.9 4.9q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7l4.9-4.9l-4.9-4.9q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l4.9 4.9l4.9-4.9q.275-.275.7-.275t.7.275t.275.7t-.275.7L13.4 12l4.9 4.9q.275.275.275.7t-.275.7t-.7.275t-.7-.275z" />
+            </svg>
+            Salir de pantalla completa
+          </button>
+        </div>
+      </div>
+      <div class="fullscreen-slot" id="fullscreenSlot"></div>
+    </div>
+  </body>
+</html>
